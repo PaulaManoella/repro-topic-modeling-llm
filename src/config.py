@@ -74,10 +74,11 @@ DEFINIÇÃO DAS MACRO-CATEGORIAS (escolha a mais adequada):
 
 REGRAS PARA O RÓTULO E COERÊNCIA:
 1. O campo 'rotulo' deve ter NO MÁXIMO 7 palavras e ser específico (evite termos genéricos como "Avaliação Geral").
-2. NUNCA inclua nomes próprios, marcas ou lojas no rótulo (omita Americanas, LG, Philco, Samsung, HP, Tramontina, etc.).
+2. NUNCA inclua nomes próprios, marcas ou lojas no rótulo (ex.: Americanas, LG, Philco, Samsung, HP, Tramontina, etc.).
 3. COERÊNCIA OBRIGATÓRIA: a polaridade do 'rotulo' e do 'resumo' deve concordar 100% com o campo 'sentimento'.
    - Se houver elogios e críticas equilibrados, use sentimento "Misto" e escreva um rótulo neutro/misto (ex.: "Opiniões Mistas sobre Imagem da TV").
-   - Se 'macro_categoria' for "Spam ou Conteúdo Inadequado", o campo 'sentimento' DEVE ser obrigatoriamente "Neutro/Ruído", independentemente das palavras repetidas."""
+   - Se 'macro_categoria' for "Spam ou Conteúdo Inadequado", o campo 'sentimento' DEVE ser obrigatoriamente "Neutro/Ruído", independentemente das palavras repetidas.
+4. REGRA ANTI-VIÉS DE EXEMPLO: Se as palavras-chave indicarem majoritariamente satisfação (ex.: "bom", "excelente", "divertido", "recomendo") e apenas 1 exemplo mencionar uma falha pontual, NÃO rotule o cluster como falha; descreva o aspecto positivo dominante no 'rotulo', classifique o 'sentimento' como "Positivo" ou "Misto" (nunca contradizendo o rótulo) e registre a ressalva no 'resumo'."""
 
 USER_PROMPT_TEMPLATE = """Analise este cluster de avaliações de e-commerce e gere o JSON estruturado:
 
