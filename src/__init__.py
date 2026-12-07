@@ -1,0 +1,1 @@
+"""Pipeline modular de modelagem de tópicos com BERTopic e rotulagem estruturada com Llama 3.1 8b local."""
