@@ -11,7 +11,6 @@ from src.config import (
 
 logger = logging.getLogger(__name__)
 
-
 def get_or_compute_embeddings(
     texts: list[str],
     emb_path: Path = EMBEDDINGS_PATH,
@@ -21,7 +20,7 @@ def get_or_compute_embeddings(
     force_recompute: bool = False,
 ) -> np.ndarray:
     """
-    Carrega os embeddings pré-calculados do disco ou gera novos usando o modelo Serafim-335m
+    Carrega os embeddings pré-calculados, se existirem, ou gera novos usando o modelo Serafim-335m
     adaptando automaticamente o ambiente (CUDA ou CPU) e o batch_size.
     """
     if emb_path.exists() and not force_recompute:

@@ -20,7 +20,6 @@ TOPIC_INFO_CSV_PATH = OUTPUTS_DIR / "topic_info_refined.csv"
 DOCS_TOPICS_PATH = DATA_PROCESSED_DIR / "docs_topicos_refined.parquet"
 THRESHOLD_CURVE_PATH = OUTPUTS_DIR / "threshold_curve.csv"
 FINAL_LABELS_PATH = OUTPUTS_DIR / "bertopic_llm_labels.csv"
-EVALUATION_SUMMARY_PATH = OUTPUTS_DIR / "evaluation_summary.json"
 
 
 def get_device(requested_device: str | None = None) -> str:
@@ -56,6 +55,7 @@ OLLAMA_API_KEY = "ollama"
 LLM_MODEL_NAME = os.getenv("LLM_MODEL_NAME", "llama3.1:8b")
 LLM_TEMPERATURE = 0.1
 
+# Prompt para a rotulagem
 SYSTEM_PROMPT = """Você é um especialista em análise de experiência do cliente e avaliações de e-commerce.
 Sua tarefa é sintetizar cada cluster de avaliações em um objeto JSON estruturado e preciso.
 
@@ -79,6 +79,7 @@ REGRAS PARA O RÓTULO E COERÊNCIA:
    - Se houver elogios e críticas equilibrados, use sentimento "Misto" e escreva um rótulo neutro/misto (ex.: "Opiniões Mistas sobre Imagem da TV").
    - Se 'macro_categoria' for "Spam ou Conteúdo Inadequado", o campo 'sentimento' DEVE ser obrigatoriamente "Neutro/Ruído", independentemente das palavras repetidas."""
 
+# Template do Prompt
 USER_PROMPT_TEMPLATE = """Analise este cluster de avaliações de e-commerce e gere o JSON estruturado:
 
 Palavras-Chave Principais: {keywords_str}

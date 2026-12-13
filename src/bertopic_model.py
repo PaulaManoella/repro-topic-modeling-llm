@@ -38,7 +38,7 @@ def normalize_string(text: str) -> str:
 
 
 def build_vectorizer() -> CountVectorizer:
-    """Constrói CountVectorizer com stopwords em PT-BR e filtro contra alongamentos (2 a 20 chars)."""
+    """Constrói CountVectorizer com stopwords em PT-BR e filtro contra alongamentos de caracteres (2 a 20 chars)."""
     nltk.download("stopwords", quiet=True)
     pt_stopwords = nltk.corpus.stopwords.words("portuguese")
     custom_stopwords = sorted(set(normalize_string(w) for w in pt_stopwords))
@@ -60,9 +60,11 @@ def run_topic_modeling(
     curve_path: Path = THRESHOLD_CURVE_PATH,
 ) -> tuple[pd.DataFrame, list[int]]:
     """
-    Treina o modelo BERTopic para a modelagem de tópicos, consolida para 20 macro-tópicos,
+    Treina o modelo BERTopic para a modelagem de tópicos, define 20 tópicos a serem extraídos,
     registra a curva de sensibilidade de outliers e aplica o corte final.
     """
+
+    # Verifica se os tópicos refinados já existem em cache os carrega
     if topic_info_path.exists() and docs_topics_path.exists() and not force_recompute:
         logger.info(f"Carregando tópicos refinados em cache de: {topic_info_path}")
         topic_info_refined = pd.read_pickle(topic_info_path)
@@ -73,16 +75,22 @@ def run_topic_modeling(
     assert len(docs) == len(embeddings), "Tamanho de docs e embeddings diverge!"
 
     vectorizer_model = build_vectorizer()
+
+    # Configura técnica UMAP para redução de dimensionalidade aplicando distância mínima, similaridade de cosseno e semente fixa para reprodutibilidade
     umap_model = UMAP(
         min_dist=UMAP_MIN_DIST,
         metric=UMAP_METRIC,
         random_state=RANDOM_SEED,
     )
+
+    # Configura representação MMR para diversificação de palavras-chave dos tópicos
     representation_model = MaximalMarginalRelevance(diversity=MMR_DIVERSITY)
 
     logger.info(
         f"Treinando BERTopic (min_topic_size={MIN_TOPIC_SIZE}, nr_topics={NR_TOPICS})..."
     )
+
+    # Instancia o modelo e seus respectivos hiperparâmetros, incluindo o modelo de vetorização, redução de dimensionalidade e representação de tópicos
     topic_model = BERTopic(
         vectorizer_model=vectorizer_model,
         representation_model=representation_model,
@@ -93,6 +101,7 @@ def run_topic_modeling(
         verbose=True,
     )
 
+    # Treina modelo BERTopic e extrai tópicos iniciais, contabilizando outliers
     topics, _ = topic_model.fit_transform(docs, embeddings=embeddings)
     initial_topics_count = len(set(topics)) - (1 if -1 in topics else 0)
     initial_outliers = topics.count(-1)
@@ -101,7 +110,7 @@ def run_topic_modeling(
         f"Outliers iniciais: {initial_outliers} ({initial_outliers / len(topics):.2%})"
     )
 
-    # Consolidação hierárquica antes do tratamento de outliers
+    # Reduz o número de tópicos para o valor definido em NR_TOPICS
     topic_model.reduce_topics(docs, nr_topics=NR_TOPICS)
     topics_reduced = topic_model.topics_
 
@@ -131,7 +140,7 @@ def run_topic_modeling(
     df_curve = pd.DataFrame(curve_records)
     df_curve.to_csv(curve_path, index=False, encoding="utf-8-sig")
 
-    # Aplicação do threshold escolhido e atualização das representações c-TF-IDF e MMR
+    # Aplicação do threshold escolhido e redução de outliers, atualizando o modelo com os tópicos finais
     logger.info(f"Aplicando redução definitiva de outliers com threshold={outlier_threshold:.2f}...")
     final_topics = topic_model.reduce_outliers(
         docs,

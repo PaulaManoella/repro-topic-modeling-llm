@@ -6,15 +6,14 @@ from src.config import HF_DATASET_NAME, RAW_DATASET_PATH
 
 logger = logging.getLogger(__name__)
 
-
 def load_repro_dataset(
     raw_path: Path = RAW_DATASET_PATH,
     force_download: bool = False,
 ) -> pd.DataFrame:
     """
     Carrega o dataset RePro seguindo o padrão Cache-Aside:
-    1. Lê de data/raw/repro_reviews.parquet se já existir localmente.
-    2. Caso contrário, baixa do Hugging Face, trata e salva em data/raw/.
+    1. Lê de data/raw/repro_reviews.parquet se já existir localmente;
+    2. Caso contrário, baixa o dataset do Hugging Face, trata e salva em data/raw/.
     """
     if raw_path.exists() and not force_download:
         logger.info(f"Carregando dataset local em cache: {raw_path}")
