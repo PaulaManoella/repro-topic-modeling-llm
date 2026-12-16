@@ -54,7 +54,39 @@ RePro Dataset (10.000 avaliações únicas em PT-BR)
 
 ---
 
-## Resultados e Validação Empírica
+## Resultados do Pipeline e Validação Empírica
+
+### Visão Detalhada dos 19 Tópicos (BERTopic + Llama 3.1)
+
+<details>
+<summary><b>Ver tabela completa dos 19 tópicos rotulados pelo Llama 3.1</b></summary>
+
+Abaixo estão os 19 tópicos válidos extraídos pelo BERTopic e rotulados pelo **Llama 3.1 8B** via *Structured Outputs* (`Pydantic`). Os dados completos com resumos e listas de palavras-chave estão em [`outputs/bertopic_llm_labels.csv`](outputs/bertopic_llm_labels.csv).
+
+| Topic | Docs | Rótulo Llama 3.1 | Macro-Categoria | Sentimento | Top Keywords (c-TF-IDF / MMR) |
+| :---: | :---: | :--- | :--- | :---: | :--- |
+| `0` | `1475` | Entrega Rápida e Qualidade | Logística e Entrega | Positivo | entrega, prazo, antes, chegou, produto, rpida |
+| `1` | `1774` | Atraso na Entrega | Logística e Entrega | Negativo | recebi, produto, americanas, ainda, at, dia |
+| `2` | `1278` | Bom Celular com Bateria Curta | Qualidade e Desempenho do Produto | Positivo | aparelho, celular, bateria, cmera, bom, tela |
+| `3` | `1525` | Produto de Qualidade Excelente | Qualidade e Desempenho do Produto | Positivo | produto, bom, recomendo, qualidade, excelente, gostei |
+| `4` | `1400` | Bom Material e Qualidade | Qualidade e Desempenho do Produto | Positivo | produto, gua, bem, pouco, veio, tamanho |
+| `5` | `222` | Escova de Cabelo Eficiente | Qualidade e Desempenho do Produto | Positivo | cabelo, cabelos, escova, secador, deixa, barba |
+| `6` | `219` | Falsas Características da TV | Divergência de Anúncio e Especificação | Negativo | tv, imagem, smart, netflix, som, boa |
+| `7` | `165` | Produto com Cor Diferente da Foto | Divergência de Anúncio e Especificação | Negativo | cor, veio, branco, azul, preto, foto |
+| `8` | `105` | Livro Feminista Bem Escrito | Qualidade e Desempenho do Produto | Positivo | livro, livros, leitura, histria, ler, bem |
+| `9` | `84` | Diferença entre Cartucho Original e Falso | Divergência de Anúncio e Especificação | Negativo | impressora, cartucho, impresso, cartuchos, tinta, hp |
+| `10` | `105` | Cadeira com Falha de Conforto | Qualidade e Desempenho do Produto | Negativo | cadeira, carrinho, beb, cadeiras, cadeirinha, assento |
+| `11` | `68` | Cafeteira Faz Café Quente | Qualidade e Desempenho do Produto | Positivo | caf, cafeteira, cafe, quente, jarra, cafezinho |
+| `12` | `62` | Ruído de Caracteres Aleatórios | Spam ou Conteúdo Inadequado | Neutro/Ruído | nota, maisnunca, intil, bla, bom, oktudo |
+| `13` | `93` | Frete muito caro não compensa | Preço e Frete | Negativo | frete, valor, reais, caro, preo, absurdo |
+| `14` | `99` | Boneca de Qualidade | Qualidade e Desempenho do Produto | Positivo | brinquedo, crianas, boneca, filha, criana, amou |
+| `15` | `60` | Perfume com Cheiro Forte e Problemas | Qualidade e Desempenho do Produto | Negativo | perfume, cheiro, fixao, agradvel, fragrncia, frasco |
+| `16` | `57` | Mochila de boa qualidade | Qualidade e Desempenho do Produto | Positivo | mochila, bolsa, espaosa, material, maleta, zper |
+| `17` | `64` | Jogo com Anúncio Falso | Divergência de Anúncio e Especificação | Negativo | jogo, jogar, online, jogabilidade, grficos, jogos |
+| `18` | `63` | Bicicleta de Baixa Qualidade | Qualidade e Desempenho do Produto | Negativo | bicicleta, bike, pedal, guido, veio, qualidade |
+
+</details>
+
 
 ### 1. Onde está a dor do cliente? 
 Os 19 tópicos granulares foram sintetizados em **5 Macro-Categorias de CX**. Enquanto a qualidade do produto sustenta a satisfação (`95,5%` positiva), **Logística e Entrega** concentra a maior polarização operacional (`54,6%` de queixas). Já **Divergência de Anúncio** e **Preço/Frete** atuam como frentes exclusivamente detratoras.
